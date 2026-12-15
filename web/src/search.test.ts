@@ -90,4 +90,10 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("Résumé", url, ["Résumé"]), "e")).toBe(false);
     expect(matchesSearch(bm("Résumé", url), "é")).toBe(true);
   });
+
+   it.fails("F1: matches a term found only in the URL fragment", () => {
+    const withFragment = bm("Docs", "https://a.com/p#frag");
+    expect(matchesSearch(withFragment, "frag")).toBe(true);
+    expect(matchesSearch(withFragment, "#frag")).toBe(true);
+  });
 });
